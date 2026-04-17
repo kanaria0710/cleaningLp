@@ -1,0 +1,157 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+const faqs = [
+  {
+    question: "導入まではどれくらいかかりますか？",
+    answer: "小規模な運用であれば最短2週間程度で初期設定が可能です。現場数や報告テンプレートの複雑さに応じて調整します。"
+  },
+  {
+    question: "ITが苦手なスタッフでも使えますか？",
+    answer: "スマートフォンでの報告と打刻を前提に、入力項目を絞ったUIです。現場向けの運用説明も想定しています。"
+  },
+  {
+    question: "料金体系はどのようになっていますか？",
+    answer: "現場数・アカウント数・必要機能によって変動する想定です。このLPでは価格を固定せず、資料請求後に個別提案する前提です。"
+  },
+  {
+    question: "給与ソフトや既存勤怠との連携はできますか？",
+    answer: "CSV出力やAPI連携を想定した構成です。既存ソフトに合わせて打刻データの整形フローを設計できます。"
+  },
+  {
+    question: "セキュリティ面はどう担保しますか？",
+    answer: "通信の暗号化、権限別アクセス、ログ保持などを前提に設計できます。実運用時は要件に応じて監査証跡やIP制限も検討可能です。"
+  }
+];
+---
+
+<section class="section anchor-offset" id="faq">
+  <div class="container">
+    <SectionHeading
+      badge="FAQ"
+      title="導入前によくある質問"
+      subtitle="提案段階で確認されやすい論点をまとめています。"
+    />
+
+    <div class="faq-list">
+      {faqs.map((faq, index) => (
+        <article class="faq-item surface-card">
+          <button
+            class="faq-trigger"
+            type="button"
+            aria-expanded={index === 0 ? "true" : "false"}
+            aria-controls={`faq-panel-${index}`}
+          >
+            <span>{faq.question}</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel" id={`faq-panel-${index}`} hidden={index !== 0}>
+            <p>{faq.answer}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const items = Array.from(document.querySelectorAll(".faq-item"));
+    if (!items.length) return;
+
+    const closeAll = () => {
+      items.forEach((item) => {
+        const button = item.querySelector(".faq-trigger");
+        const panel = item.querySelector(".faq-panel");
+        if (!button || !panel) return;
+        button.setAttribute("aria-expanded", "false");
+        panel.hidden = true;
+      });
+    };
+
+    items.forEach((item) => {
+      const button = item.querySelector(".faq-trigger");
+      const panel = item.querySelector(".faq-panel");
+      if (!button || !panel) return;
+
+      button.addEventListener("click", () => {
+        const expanded = button.getAttribute("aria-expanded") === "true";
+        closeAll();
+        if (!expanded) {
+          button.setAttribute("aria-expanded", "true");
+          panel.hidden = false;
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .faq-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .faq-item {
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .faq-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.2rem 1.3rem;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms ease;
+  }
+
+  .faq-trigger:hover {
+    background-color: rgba(240, 249, 255, 0.6);
+  }
+
+  .faq-plus {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+
+  .faq-plus::before,
+  .faq-plus::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 1rem;
+    height: 2px;
+    background: var(--brand-800);
+    transform: translate(-50%, -50%);
+    transition: transform 160ms ease;
+  }
+
+  .faq-plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .faq-trigger[aria-expanded="true"] .faq-plus::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .faq-panel {
+    padding: 0 1.3rem 1.25rem;
+  }
+
+  .faq-panel p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+</style>

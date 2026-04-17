@@ -1,0 +1,487 @@
+---
+import CtaButton from "./CtaButton.astro";
+---
+
+<section class="hero section anchor-offset" id="top">
+  <div class="container hero-shell">
+    <div class="hero-copy">
+      <span class="eyebrow">清掃業務管理アプリ</span>
+      <h1><span>見えない清掃を、</span> <span>見える化する。</span></h1>
+      <p>
+        GPS付き清掃レポート、スタッフ配置管理、勤怠把握をひとつに統合。
+        紙と電話に埋もれていた現場情報を、経営判断につながる証跡へ変えます。
+      </p>
+
+      <div class="hero-actions">
+        <CtaButton text="まずは無料で資料請求" href="#contact" />
+        <CtaButton text="3分で概要を見る" href="#features" variant="secondary" />
+      </div>
+
+      <div class="hero-subnote">※ 3分で完了・営業電話なし・デモ用LP</div>
+
+      <div class="hero-points">
+        <div class="hero-point surface-card">
+          <strong>導入対象</strong>
+          <span>10名以上の清掃会社</span>
+        </div>
+        <div class="hero-point surface-card">
+          <strong>主な用途</strong>
+          <span>日常清掃 / 定期清掃 / 巡回管理</span>
+        </div>
+        <div class="hero-point surface-card">
+          <strong>経営効果</strong>
+          <span>現場品質・工数・証跡を一元管理</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="stage-orbit stage-orbit--one"></div>
+      <div class="stage-orbit stage-orbit--two"></div>
+
+      <div class="dashboard surface-card">
+        <div class="dashboard__top">
+          <div>
+            <span class="dashboard__label">TODAY SNAPSHOT</span>
+            <h2>首都圏 17 現場が稼働中</h2>
+          </div>
+          <div class="status-pill">
+            <span></span>
+            品質ログは正常です
+          </div>
+        </div>
+
+        <div class="dashboard__grid">
+          <article class="mini-panel mini-panel--large">
+            <div class="mini-panel__header">
+              <span>清掃レポート</span>
+              <strong>98%</strong>
+            </div>
+            <div class="map-surface">
+              <div class="map-surface__line"></div>
+              <div class="map-surface__line"></div>
+              <div class="pin pin--a">A</div>
+              <div class="pin pin--b">B</div>
+              <div class="pin pin--c">C</div>
+              <div class="scan-card surface-card">
+                <strong>品川オフィス</strong>
+                <span>9:42 完了 / GPS取得済み</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="mini-panel">
+            <div class="mini-panel__header">
+              <span>スタッフ配置</span>
+              <strong>12班</strong>
+            </div>
+            <div class="stack-bars">
+              <div><span></span><em>午前班</em></div>
+              <div><span></span><em>定期班</em></div>
+              <div><span></span><em>応援班</em></div>
+            </div>
+          </article>
+
+          <article class="mini-panel">
+            <div class="mini-panel__header">
+              <span>勤怠確認</span>
+              <strong>16/17</strong>
+            </div>
+            <div class="timeline">
+              <div>
+                <b>08:55</b>
+                <span>田中さん 打刻済み</span>
+              </div>
+              <div>
+                <b>09:05</b>
+                <span>山本さん 現場到着</span>
+              </div>
+              <div>
+                <b>09:12</b>
+                <span>応援要員を自動提案</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  .hero-shell {
+    display: grid;
+    gap: 2.6rem;
+    align-items: center;
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .hero-copy h1 {
+    margin: 0;
+    font-size: clamp(3rem, 7vw, 5.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.07em;
+  }
+
+  .hero-copy h1 span {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .hero-copy p {
+    max-width: 38rem;
+    margin: 0;
+    color: var(--muted-strong);
+    font-size: 1.04rem;
+    line-height: 1.95;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: stretch;
+  }
+
+  .hero-subnote {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .hero-points {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .hero-point {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.1rem;
+    border-radius: 1.25rem;
+  }
+
+  .hero-point strong {
+    font-size: 0.95rem;
+  }
+
+  .hero-point span {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .hero-stage {
+    position: relative;
+    min-height: 28rem;
+  }
+
+  .stage-orbit {
+    position: absolute;
+    inset: auto auto 12% 8%;
+    border: 1px dashed rgba(12, 158, 235, 0.16);
+    border-radius: 999px;
+    filter: blur(0.2px);
+  }
+
+  .stage-orbit--one {
+    width: 16rem;
+    height: 16rem;
+  }
+
+  .stage-orbit--two {
+    inset: 2% 0 auto auto;
+    width: 10rem;
+    height: 10rem;
+  }
+
+  .dashboard {
+    position: relative;
+    display: grid;
+    gap: 1.2rem;
+    padding: 1.3rem;
+    border-radius: 2rem;
+    box-shadow: var(--shadow-panel);
+    overflow: hidden;
+  }
+
+  .dashboard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 0%, rgba(54, 186, 250, 0.18), transparent 28%),
+      radial-gradient(circle at 100% 100%, rgba(20, 184, 146, 0.16), transparent 28%);
+    pointer-events: none;
+  }
+
+  .dashboard__top,
+  .dashboard__grid,
+  .mini-panel,
+  .map-surface,
+  .scan-card {
+    position: relative;
+    z-index: 1;
+  }
+
+  .dashboard__top {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .dashboard__label {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+
+  .dashboard__top h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    letter-spacing: -0.04em;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: fit-content;
+    padding: 0.55rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--muted-strong);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .status-pill span {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--accent-500);
+    box-shadow: 0 0 0 0.45rem rgba(20, 184, 146, 0.14);
+  }
+
+  .dashboard__grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .mini-panel {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem;
+    border-radius: 1.4rem;
+    border: 1px solid rgba(7, 43, 74, 0.08);
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  .mini-panel--large {
+    min-height: 18rem;
+  }
+
+  .mini-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted-strong);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .mini-panel__header strong {
+    color: var(--brand-800);
+    font-size: 1rem;
+  }
+
+  .map-surface {
+    position: relative;
+    min-height: 12.8rem;
+    border-radius: 1.2rem;
+    background:
+      linear-gradient(135deg, rgba(240, 249, 255, 0.95), rgba(224, 242, 254, 0.85)),
+      linear-gradient(180deg, rgba(12, 158, 235, 0.08), transparent);
+    overflow: hidden;
+  }
+
+  .map-surface__line {
+    position: absolute;
+    inset: auto 15% 55% auto;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(12, 158, 235, 0.22), transparent);
+    transform: rotate(14deg);
+  }
+
+  .map-surface__line:last-of-type {
+    inset: 32% auto auto 8%;
+    width: 65%;
+    transform: rotate(-12deg);
+  }
+
+  .pin {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    color: white;
+    font-size: 0.74rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--brand-700), var(--brand-500));
+    box-shadow: 0 16px 24px -18px rgba(0, 120, 201, 0.9);
+  }
+
+  .pin--a {
+    inset: 20% auto auto 16%;
+  }
+
+  .pin--b {
+    inset: auto 22% 26% auto;
+  }
+
+  .pin--c {
+    inset: 40% 46% auto auto;
+    background: linear-gradient(135deg, var(--accent-600), var(--accent-400));
+  }
+
+  .scan-card {
+    position: absolute;
+    inset: auto 0.8rem 0.8rem auto;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .scan-card strong {
+    font-size: 0.95rem;
+  }
+
+  .scan-card span {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .stack-bars {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .stack-bars div {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .stack-bars span {
+    display: block;
+    width: 100%;
+    height: 0.85rem;
+    border-radius: 999px;
+    background:
+      linear-gradient(90deg, var(--brand-500) 0 76%, rgba(12, 158, 235, 0.14) 76%),
+      rgba(12, 158, 235, 0.08);
+  }
+
+  .stack-bars div:nth-child(2) span {
+    background:
+      linear-gradient(90deg, var(--accent-500) 0 58%, rgba(20, 184, 146, 0.16) 58%),
+      rgba(20, 184, 146, 0.08);
+  }
+
+  .stack-bars div:nth-child(3) span {
+    background:
+      linear-gradient(90deg, var(--brand-700) 0 43%, rgba(1, 96, 163, 0.16) 43%),
+      rgba(1, 96, 163, 0.08);
+  }
+
+  .stack-bars em {
+    color: var(--muted);
+    font-style: normal;
+    font-size: 0.86rem;
+  }
+
+  .timeline {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .timeline div {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 1rem;
+    background: rgba(240, 249, 255, 0.72);
+  }
+
+  .timeline b {
+    color: var(--brand-800);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  .timeline span {
+    color: var(--muted-strong);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 720px) {
+    .hero-actions {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .hero-points {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .hero-shell {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 3rem;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(3rem, 5.2vw, 3.6rem);
+    }
+
+    .dashboard__top {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .dashboard__grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-areas:
+        "report staffing"
+        "report attendance";
+    }
+
+    .mini-panel--large {
+      grid-area: report;
+    }
+
+    .dashboard__grid .mini-panel:nth-child(2) {
+      grid-area: staffing;
+    }
+
+    .dashboard__grid .mini-panel:nth-child(3) {
+      grid-area: attendance;
+    }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  badge: string;
+  title: string;
+  subtitle?: string;
+  align?: "left" | "center";
+}
+
+const { badge, title, subtitle, align = "left" } = Astro.props;
+---
+
+<div class="section-heading" data-align={align}>
+  <span class="eyebrow">{badge}</span>
+  <h2>{title}</h2>
+  {subtitle && <p>{subtitle}</p>}
+</div>
