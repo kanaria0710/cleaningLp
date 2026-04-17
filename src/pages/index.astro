@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import PainPoints from "../components/PainPoints.astro";
+import ServiceOverview from "../components/ServiceOverview.astro";
+import Features from "../components/Features.astro";
+import CtaBand from "../components/CtaBand.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Comparison from "../components/Comparison.astro";
+import FAQ from "../components/FAQ.astro";
+import CtaSection from "../components/CtaSection.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout>
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <PainPoints />
+    <ServiceOverview />
+    <Features />
+    <CtaBand
+      title="提案時に必要な“清掃DXの絵”を、すぐ使える形で。"
+      description="課題整理、機能説明、導入フローまでまとめたデモ資料をご用意しています。"
+    />
+    <HowItWorks />
+    <Comparison />
+    <CtaBand
+      title="紙管理から抜ける最初の一歩を、わかりやすく。"
+      description="導入前の検討ポイントを営業電話なしで確認できます。"
+    />
+    <FAQ />
+    <CtaSection />
+  </main>
+  <Footer />
+</Layout>

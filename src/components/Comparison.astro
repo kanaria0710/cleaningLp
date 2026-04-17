@@ -1,0 +1,111 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+const rows = [
+  ["報告提出", "紙の報告書を集計して手入力", "現場完了と同時にレポート共有"],
+  ["配置調整", "電話・LINE・ホワイトボードで更新", "画面上で班と欠員を即再配置"],
+  ["勤怠確認", "打刻漏れの確認に毎日電話", "到着情報と打刻を同一画面で確認"],
+  ["品質証明", "写真や記録の所在がバラバラ", "GPS・写真・コメントが一つの証跡に"],
+  ["経営判断", "月末集計まで実態が見えない", "当日の稼働状況から即判断できる"]
+];
+---
+
+<section class="section">
+  <div class="container">
+    <SectionHeading
+      badge="Comparison"
+      title="紙管理のままでは、改善速度が上がらない。"
+      subtitle="CleanProof は単なるデジタル化ではなく、現場から経営までの判断の遅れをなくすための比較優位をつくります。"
+    />
+
+    <div class="comparison-table surface-card">
+      <div class="comparison-row comparison-row--head">
+        <div>比較項目</div>
+        <div>従来の紙管理</div>
+        <div>CleanProof</div>
+      </div>
+      {rows.map((row) => (
+        <div class="comparison-row">
+          <div class="comparison-item">{row[0]}</div>
+          <div class="comparison-before">{row[1]}</div>
+          <div class="comparison-after">{row[2]}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .comparison-table {
+    overflow: hidden;
+    border-radius: 1.8rem;
+  }
+
+  .comparison-row {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid rgba(7, 43, 74, 0.08);
+  }
+
+  .comparison-row:last-child {
+    border-bottom: 0;
+  }
+
+  .comparison-row--head {
+    background: rgba(11, 68, 111, 0.96);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .comparison-item {
+    font-weight: 800;
+  }
+
+  .comparison-before,
+  .comparison-after {
+    padding: 0.95rem 1rem;
+    border-radius: 1rem;
+    line-height: 1.8;
+  }
+
+  .comparison-before {
+    background: rgba(15, 31, 53, 0.05);
+    color: var(--muted-strong);
+  }
+
+  .comparison-after {
+    position: relative;
+    padding-left: 2.6rem;
+    background: linear-gradient(135deg, rgba(240, 249, 255, 0.96), rgba(224, 242, 254, 0.92));
+    color: var(--brand-900);
+    font-weight: 700;
+  }
+
+  .comparison-after::before {
+    content: "✓";
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    display: grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 999px;
+    color: white;
+    font-size: 0.8rem;
+    background: linear-gradient(135deg, var(--brand-500), var(--accent-500));
+  }
+
+  @media (min-width: 900px) {
+    .comparison-row {
+      grid-template-columns: 0.8fr 1fr 1fr;
+      align-items: center;
+    }
+
+    .comparison-row--head > div {
+      padding: 0.2rem 0;
+    }
+  }
+</style>

@@ -1,0 +1,90 @@
+<footer class="site-footer section-tight">
+  <div class="container footer-shell">
+    <div>
+      <div class="brand-line">
+        <span class="brand-line__cube" aria-hidden="true"></span>
+        <strong>CleanProof</strong>
+      </div>
+      <p>見えない清掃を、見える化する。現場品質と経営判断をつなぐ清掃業者向けSaaS。</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#features">機能</a>
+      <a href="#flow">使い方</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">資料請求</a>
+    </div>
+  </div>
+
+  <div class="container footer-meta">
+    <span>© 2026 CleanProof Demo</span>
+    <span>Cloudflare Pages 想定 / Google Apps Script 連携デモ</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid rgba(7, 43, 74, 0.08);
+  }
+
+  .footer-shell {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .brand-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.8rem;
+    font-size: 1.05rem;
+  }
+
+  .brand-line__cube {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 0.3rem;
+    background: linear-gradient(135deg, var(--brand-500), var(--accent-500));
+  }
+
+  .footer-shell p,
+  .footer-meta {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.4rem;
+  }
+
+  .footer-links a {
+    color: var(--muted-strong);
+    font-weight: 700;
+    transition: color 160ms ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--brand-700);
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.4rem;
+    padding-top: 1.4rem;
+  }
+
+  @media (min-width: 840px) {
+    .footer-shell {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+
+    .footer-links {
+      justify-content: flex-end;
+    }
+  }
+</style>

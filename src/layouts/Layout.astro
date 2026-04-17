@@ -1,0 +1,59 @@
+---
+import "@fontsource-variable/noto-sans-jp";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "CleanProof | 見えない清掃を、見える化する。",
+  description = "GPS付き清掃レポート、スタッフ配置管理、勤怠管理を一つにまとめた清掃業者向けSaaS「CleanProof」のデモLP。"
+} = Astro.props;
+
+const siteUrl = "https://cleanproof-demo.pages.dev";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "CleanProof",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "JPY"
+  },
+  audience: {
+    "@type": "BusinessAudience",
+    audienceType: "清掃業者"
+  }
+};
+---
+
+<!doctype html>
+<html lang="ja" style="color-scheme: light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#072b4a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:site_name" content="CleanProof" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a href="#main-content" class="sr-only" style="position:fixed;top:0;left:0;z-index:9999;padding:1rem;background:white;color:var(--brand-700);font-weight:700;clip:rect(0,0,0,0);white-space:nowrap;" onfocus="this.style.clip='auto';this.style.width='auto';this.style.height='auto'" onblur="this.style.clip='rect(0,0,0,0)'">メインコンテンツへスキップ</a>
+    <slot />
+  </body>
+</html>

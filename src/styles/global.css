@@ -1,0 +1,284 @@
+/* Font is loaded via @fontsource-variable/noto-sans-jp in Layout.astro */
+
+:root {
+  --bg: #f5fbff;
+  --bg-soft: #eef7ff;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-strong: #ffffff;
+  --text: #0f1f35;
+  --muted: #496580;
+  --muted-strong: #334e68;
+  --border: rgba(7, 43, 74, 0.1);
+  --brand-50: #f0f9ff;
+  --brand-100: #e0f2fe;
+  --brand-200: #b9e5fe;
+  --brand-300: #7cd1fd;
+  --brand-400: #36bafa;
+  --brand-500: #0c9eeb;
+  --brand-600: #0078c9;
+  --brand-700: #0160a3;
+  --brand-800: #065286;
+  --brand-900: #0b446f;
+  --brand-950: #072b4a;
+  --accent-400: #2dd4a8;
+  --accent-500: #14b892;
+  --accent-600: #0d9b7a;
+  --shadow-panel: 0 32px 90px -38px rgba(7, 43, 74, 0.34);
+  --shadow-soft: 0 18px 48px -24px rgba(2, 32, 71, 0.22);
+  --radius-lg: 2rem;
+  --radius-md: 1.25rem;
+  --radius-sm: 0.9rem;
+  --container: min(1120px, calc(100% - 2rem));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(54, 186, 250, 0.16), transparent 32%),
+    radial-gradient(circle at 88% 16%, rgba(20, 184, 146, 0.12), transparent 24%),
+    linear-gradient(180deg, var(--bg) 0%, #ffffff 28%, var(--bg-soft) 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(12, 158, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 158, 235, 0.06) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.34), transparent 90%);
+  pointer-events: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a[href] {
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(54, 186, 250, 0.38);
+  outline-offset: 3px;
+}
+
+h2, h3 {
+  text-wrap: balance;
+}
+
+strong, b, .metric-value,
+[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+
+a, button, input, select, textarea {
+  touch-action: manipulation;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+main {
+  overflow: clip;
+}
+
+.container {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+.section-tight {
+  padding: 3.5rem 0;
+}
+
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(12, 158, 235, 0.16);
+  background: rgba(240, 249, 255, 0.92);
+  color: var(--brand-800);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand-500), var(--accent-500));
+  box-shadow: 0 0 0 0.4rem rgba(12, 158, 235, 0.12);
+}
+
+.section-heading {
+  display: grid;
+  gap: 1rem;
+  max-width: 760px;
+  margin-bottom: 2.5rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.section-heading[data-align="center"] {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.anchor-offset {
+  scroll-margin-top: 7rem;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.field {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.field label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #eaf6ff;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #7b93a8;
+}
+
+.field select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--brand-800) 50%),
+    linear-gradient(135deg, var(--brand-800) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 14px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid rgba(54, 186, 250, 0.35);
+  outline-offset: 2px;
+}
+
+.grid-3 {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (min-width: 720px) {
+  .section {
+    padding: 6.5rem 0;
+  }
+
+  .section-tight {
+    padding: 4.5rem 0;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

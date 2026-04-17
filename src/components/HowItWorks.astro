@@ -1,0 +1,102 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+const steps = [
+  {
+    title: "お問い合わせ・資料請求",
+    body: "まずは現場課題と管理フローをヒアリング。必要な資料と導入イメージを共有します。"
+  },
+  {
+    title: "初期設定・スタッフ登録",
+    body: "現場、報告フォーマット、スタッフ情報を整理。既存運用を崩しすぎずに移行できます。"
+  },
+  {
+    title: "運用開始",
+    body: "レポート、配置、勤怠を日常業務に組み込み、初月から改善ポイントを可視化します。"
+  }
+];
+---
+
+<section class="section anchor-offset" id="flow">
+  <div class="container">
+    <SectionHeading
+      badge="How It Works"
+      title="導入は、3ステップで現場運用に乗ります。"
+      subtitle="大規模なシステム導入ではなく、現場の動きに合わせて徐々に定着させる前提で設計しています。"
+      align="center"
+    />
+
+    <div class="flow-grid">
+      {steps.map((step, index) => (
+        <article class="flow-card surface-card">
+          <div class="flow-card__index">{index + 1}</div>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .flow-grid {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .flow-card {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.4rem;
+    border-radius: 1.6rem;
+  }
+
+  .flow-card__index {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--brand-700), var(--accent-500));
+    box-shadow: 0 18px 30px -22px rgba(0, 120, 201, 0.88);
+  }
+
+  .flow-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: -0.03em;
+  }
+
+  .flow-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.85;
+  }
+
+  @media (min-width: 900px) {
+    .flow-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .flow-grid::before {
+      content: "";
+      position: absolute;
+      top: 2.3rem;
+      left: 16%;
+      width: 68%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(12, 158, 235, 0.1), rgba(12, 158, 235, 0.44), rgba(20, 184, 146, 0.4));
+      z-index: 0;
+    }
+
+    .flow-card {
+      position: relative;
+      z-index: 1;
+    }
+  }
+</style>

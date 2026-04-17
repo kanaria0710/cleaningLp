@@ -1,0 +1,180 @@
+---
+import CtaButton from "./CtaButton.astro";
+
+const endpoint = "https://script.google.com/macros/s/REPLACE_WITH_GAS_ENDPOINT/exec";
+---
+
+<section class="section anchor-offset" id="contact">
+  <div class="container">
+    <div class="cta-section">
+      <div class="cta-section__copy">
+        <span class="eyebrow">Request Materials</span>
+        <h2>CleanProof の提案資料を受け取る</h2>
+        <p>
+          現場の見える化、報告品質の統一、配置と勤怠の一元化まで、
+          提案に必要な情報をまとめた資料をお送りします。
+        </p>
+        <ul>
+          <li>清掃業者向けのユースケース整理</li>
+          <li>導入ステップと想定運用フロー</li>
+          <li>デモ画面のサマリー</li>
+        </ul>
+      </div>
+
+      <form class="cta-form" id="contact-form" data-endpoint={endpoint}>
+        <div class="field">
+          <label for="company">会社名 <span aria-hidden="true">*</span></label>
+          <input id="company" name="company" type="text" placeholder="株式会社クリーン例" required autocomplete="organization" />
+        </div>
+
+        <div class="field">
+          <label for="name">氏名 <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" placeholder="山田 太郎" required autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="email">メールアドレス <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" placeholder="demo@example.com" required autocomplete="email" spellcheck="false" />
+        </div>
+
+        <div class="field">
+          <label for="phone">電話番号</label>
+          <input id="phone" name="phone" type="tel" placeholder="090-1234-5678" autocomplete="tel" />
+        </div>
+
+        <div class="field">
+          <label for="employees">従業員数</label>
+          <select id="employees" name="employees">
+            <option value="">選択してください</option>
+            <option value="10-29">10〜29名</option>
+            <option value="30-99">30〜99名</option>
+            <option value="100-299">100〜299名</option>
+            <option value="300+">300名以上</option>
+          </select>
+        </div>
+
+        <input class="sr-only" type="text" name="website" tabindex="-1" autocomplete="off" />
+
+        <div class="cta-form__action">
+          <CtaButton text="資料を請求する" type="submit" variant="white" fullWidth={true} />
+          <p id="form-status" aria-live="polite">送信後、サンクスページへ遷移します。</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const form = document.querySelector("#contact-form");
+    const status = document.querySelector("#form-status");
+    if (!form || !(form instanceof HTMLFormElement) || !status) return;
+
+    const redirect = () => {
+      window.location.href = "/thanks";
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const endpoint = form.dataset.endpoint || "";
+      const formData = new FormData(form);
+      if (String(formData.get("website") || "").trim() !== "") return;
+
+      const submitBtn = form.querySelector("button[type='submit']");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = "0.6";
+      }
+      status.textContent = "送信中です...";
+
+      try {
+        if (!endpoint.includes("REPLACE_WITH_GAS_ENDPOINT")) {
+          await fetch(endpoint, {
+            method: "POST",
+            mode: "no-cors",
+            body: new URLSearchParams(Array.from(formData.entries()).map(([key, value]) => [key, String(value)]))
+          });
+        }
+        redirect();
+      } catch {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = "";
+        }
+        status.textContent = "通信確認後に再度お試しください。デモのため /thanks へ遷移します。";
+        setTimeout(redirect, 400);
+      }
+    });
+  })();
+</script>
+
+<style>
+  .cta-section {
+    display: grid;
+    gap: 1.6rem;
+    padding: 1.5rem;
+    border-radius: 2rem;
+    color: white;
+    background:
+      radial-gradient(circle at top left, rgba(54, 186, 250, 0.34), transparent 28%),
+      radial-gradient(circle at 100% 100%, rgba(45, 212, 168, 0.22), transparent 24%),
+      linear-gradient(135deg, var(--brand-950), var(--brand-700) 55%, var(--brand-600));
+    box-shadow: 0 40px 70px -44px rgba(7, 43, 74, 0.8);
+  }
+
+  .cta-section__copy {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .cta-section__copy h2 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.25;
+    letter-spacing: -0.05em;
+  }
+
+  .cta-section__copy p,
+  .cta-section__copy li {
+    margin: 0;
+    color: rgba(234, 246, 255, 0.86);
+    line-height: 1.9;
+  }
+
+  .cta-section__copy ul {
+    display: grid;
+    gap: 0.65rem;
+    padding-left: 1.1rem;
+    margin: 0;
+  }
+
+  .cta-form {
+    display: grid;
+    gap: 1rem;
+    padding: 1.3rem;
+    border-radius: 1.6rem;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+  }
+
+  .cta-form__action {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .cta-form__action p {
+    margin: 0;
+    color: rgba(234, 246, 255, 0.82);
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 980px) {
+    .cta-section {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 2rem;
+      padding: 2rem;
+    }
+  }
+</style>

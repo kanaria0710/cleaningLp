@@ -1,0 +1,73 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CtaButton from "../components/CtaButton.astro";
+---
+
+<Layout title="資料請求ありがとうございます | CleanProof" description="資料請求を受け付けました。">
+  <main class="thanks-page">
+    <section class="section">
+      <div class="container">
+        <div class="thanks-card surface-card">
+          <span class="eyebrow">Thank You</span>
+          <h1>資料請求を受け付けました。</h1>
+          <p>
+            お問い合わせ内容を確認のうえ、デモ用の想定資料をご案内します。
+            このページは LP デモ用のサンクスページです。
+          </p>
+          <div class="thanks-actions">
+            <CtaButton text="トップへ戻る" href="/" />
+            <CtaButton text="機能を見る" href="/#features" variant="secondary" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .thanks-page {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+  }
+
+  .thanks-card {
+    display: grid;
+    gap: 1rem;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: 2rem;
+    border-radius: 2rem;
+    text-align: center;
+  }
+
+  .thanks-card .eyebrow {
+    margin-inline: auto;
+  }
+
+  .thanks-card h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -0.05em;
+  }
+
+  .thanks-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .thanks-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    justify-content: center;
+  }
+
+  @media (min-width: 720px) {
+    .thanks-actions {
+      flex-direction: row;
+    }
+  }
+</style>

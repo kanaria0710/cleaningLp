@@ -1,0 +1,110 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+const items = [
+  {
+    title: "清掃報告が現場任せで不透明",
+    body: "写真や作業完了の証跡が統一されず、オーナーや元請けへの説明が属人化します。",
+    icon: "M12 3v6m0 0v12m9-9h-6m0 0H3m9 0h6m0 0h6M6.5 17.5l2.5-2.5 2 2L17.5 10"
+  },
+  {
+    title: "スタッフ配置が電話と紙で煩雑",
+    body: "欠員や応援要請が発生した瞬間に調整履歴が散らばり、責任の所在も曖昧になります。",
+    icon: "M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m14-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6 10v-2a4 4 0 0 0-3-3.87m-2-10.13a4 4 0 0 1 0 7.75"
+  },
+  {
+    title: "勤怠把握に管理者の時間が消える",
+    body: "打刻漏れ確認や現場到着確認の電話に追われ、管理者の本来業務が圧迫されます。",
+    icon: "M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"
+  },
+  {
+    title: "品質のバラつきが利益を削る",
+    body: "現場ごとのチェック基準が揃わず、クレーム対応が後手に回って粗利を圧迫します。",
+    icon: "M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+  }
+];
+---
+
+<section class="section">
+  <div class="container">
+    <SectionHeading
+      badge="Pain Points"
+      title="清掃会社の現場は、見えないコストで溢れている。"
+      subtitle="紙・電話・LINE・個人判断に分散した運用は、現場品質のばらつきと管理工数の増加を同時に招きます。"
+    />
+
+    <div class="pain-grid">
+      {items.map((item, index) => (
+        <article class="pain-card surface-card">
+          <div class="pain-card__icon">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d={item.icon}></path>
+            </svg>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pain-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .pain-card {
+    display: grid;
+    gap: 1rem;
+    padding: 1.3rem;
+    border-radius: 1.5rem;
+  }
+
+  .pain-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--brand-700);
+  }
+
+  .pain-card__icon span {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+
+  .pain-card__icon svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .pain-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+  }
+
+  .pain-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.85;
+  }
+
+  @media (min-width: 720px) {
+    .pain-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .pain-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

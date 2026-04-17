@@ -1,0 +1,315 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+const features = [
+  {
+    badge: "Feature 01",
+    title: "GPS付き清掃レポート",
+    description:
+      "誰が、いつ、どこで、どこまで清掃したかをワンタップで記録。写真・コメント・位置情報が一枚の報告書になります。",
+    points: ["報告テンプレートを現場別に統一", "写真と位置情報をひとつの証跡に集約", "元請け提出用の共有リンクも簡単に発行"],
+    type: "report"
+  },
+  {
+    badge: "Feature 02",
+    title: "スタッフ配置管理",
+    description:
+      "欠員や増員が出ても、担当現場の条件と稼働状況を踏まえて再配置。連絡ミスと調整の属人化を減らします。",
+    points: ["班・スキル・エリアで配置候補を整理", "欠員発生時の応援要員を即提示", "日別の過不足をボード形式で可視化"],
+    type: "staff"
+  },
+  {
+    badge: "Feature 03",
+    title: "勤怠管理連携",
+    description:
+      "現場到着から退勤までを一本化。打刻漏れや遅延が起きても、管理者は同じ画面で状況を追えます。",
+    points: ["現場到着時刻と打刻を照合", "打刻漏れを自動で通知", "給与ソフト連携前のCSV整形も容易"],
+    type: "attendance"
+  }
+];
+---
+
+<section class="section anchor-offset" id="features">
+  <div class="container">
+    <SectionHeading
+      badge="Features"
+      title="CleanProof が清掃業務を再設計する 3 つの機能。"
+      subtitle="見える化の芯になる機能だけを厳選し、現場で使いやすいUIに落とし込んでいます。"
+    />
+
+    <div class="feature-list">
+      {features.map((feature, index) => (
+        <article class={`feature-block ${index % 2 === 1 ? "feature-block--reverse" : ""}`}>
+          <div class="feature-mock surface-card" data-type={feature.type}>
+            {feature.type === "report" && (
+              <div class="mock-report">
+                <div class="mock-report__hero">
+                  <span>作業完了率</span>
+                  <strong>92%</strong>
+                </div>
+                <div class="mock-report__photos">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="mock-report__row">
+                  <b>現場位置</b>
+                  <em>東京都品川区 / GPS取得済み</em>
+                </div>
+                <div class="mock-report__row">
+                  <b>特記事項</b>
+                  <em>高所ガラスは次回追加対応</em>
+                </div>
+              </div>
+            )}
+
+            {feature.type === "staff" && (
+              <div class="mock-staff">
+                <div class="mock-staff__board">
+                  <article>
+                    <b>午前班</b>
+                    <span>4名</span>
+                  </article>
+                  <article>
+                    <b>定期班</b>
+                    <span>5名</span>
+                  </article>
+                  <article>
+                    <b>応援候補</b>
+                    <span>2名</span>
+                  </article>
+                </div>
+                <div class="mock-staff__chips">
+                  <span>欠員 1</span>
+                  <span>応援提案 済み</span>
+                  <span>連絡反映 即時</span>
+                </div>
+              </div>
+            )}
+
+            {feature.type === "attendance" && (
+              <div class="mock-attendance">
+                <div class="mock-attendance__summary">
+                  <span>本日の打刻</span>
+                  <strong>16 / 17</strong>
+                </div>
+                <div class="mock-attendance__list">
+                  <div><b>08:48</b><span>出勤 / 中野ビル</span></div>
+                  <div><b>09:03</b><span>現場到着 / GPS一致</span></div>
+                  <div><b>17:32</b><span>退勤 / 申請待ち</span></div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div class="feature-copy">
+            <span class="eyebrow">{feature.badge}</span>
+            <h3>{feature.title}</h3>
+            <p>{feature.description}</p>
+            <ul>
+              {feature.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature-list {
+    display: grid;
+    gap: 1.3rem;
+  }
+
+  .feature-block {
+    display: grid;
+    gap: 1.4rem;
+    align-items: center;
+  }
+
+  .feature-copy {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .feature-copy h3 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing: -0.04em;
+  }
+
+  .feature-copy p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .feature-copy ul {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .feature-copy li {
+    position: relative;
+    padding-left: 1.25rem;
+    color: var(--muted-strong);
+    line-height: 1.8;
+  }
+
+  .feature-copy li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--brand-500), var(--accent-500));
+  }
+
+  .feature-mock {
+    padding: 1.2rem;
+    border-radius: 1.8rem;
+  }
+
+  .mock-report,
+  .mock-staff,
+  .mock-attendance {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .mock-report__hero,
+  .mock-attendance__summary {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .mock-report__hero span,
+  .mock-attendance__summary span {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .mock-report__hero strong,
+  .mock-attendance__summary strong {
+    font-size: 2.1rem;
+    letter-spacing: -0.05em;
+  }
+
+  .mock-report__photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .mock-report__photos span {
+    aspect-ratio: 1 / 0.82;
+    border-radius: 1rem;
+    background:
+      linear-gradient(135deg, rgba(12, 158, 235, 0.16), rgba(12, 158, 235, 0.02)),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(224, 242, 254, 0.9));
+    border: 1px solid rgba(12, 158, 235, 0.12);
+  }
+
+  .mock-report__row,
+  .mock-attendance__list div {
+    display: grid;
+    gap: 0.18rem;
+    padding: 0.9rem 1rem;
+    border-radius: 1rem;
+    background: rgba(240, 249, 255, 0.74);
+  }
+
+  .mock-report__row b,
+  .mock-attendance__list b {
+    color: var(--brand-800);
+    font-size: 0.82rem;
+  }
+
+  .mock-report__row em,
+  .mock-attendance__list span {
+    color: var(--muted);
+    font-style: normal;
+    line-height: 1.7;
+  }
+
+  .mock-staff__board {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .mock-staff__board article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background:
+      linear-gradient(90deg, rgba(12, 158, 235, 0.12), transparent),
+      rgba(255, 255, 255, 0.9);
+  }
+
+  .mock-staff__board article:nth-child(2) {
+    background:
+      linear-gradient(90deg, rgba(20, 184, 146, 0.12), transparent),
+      rgba(255, 255, 255, 0.9);
+  }
+
+  .mock-staff__board article:nth-child(3) {
+    background:
+      linear-gradient(90deg, rgba(1, 96, 163, 0.12), transparent),
+      rgba(255, 255, 255, 0.9);
+  }
+
+  .mock-staff__board b,
+  .mock-staff__board span {
+    font-size: 0.95rem;
+  }
+
+  .mock-staff__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .mock-staff__chips span {
+    padding: 0.65rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(240, 249, 255, 0.74);
+    color: var(--muted-strong);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .mock-attendance__list {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  @media (min-width: 980px) {
+    .feature-block,
+    .feature-block--reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .feature-block--reverse .feature-mock {
+      order: 2;
+    }
+
+    .feature-block--reverse .feature-copy {
+      order: 1;
+    }
+  }
+</style>
